@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FreshTrack - Food Waste Management</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>🌿 FreshTrack</h2>
+    <p class="tagline">Smart Food Management</p>
+    <nav>
+        <a href="#dashboard">🏠 Dashboard</a>
+        <a href="#inventory">📦 Food Inventory</a>
+        <a href="#alerts">⏰ Expiry Alerts</a>
+        <a href="#recommendations">🤖 Smart AI Tips</a>
+        <a href="#analytics">📊 Analytics</a>
+    </nav>
+    <p class="side-note">Reduce Waste. Save Food.</p>
+</div>
+
+<main class="main-content">
+    <header>
+        <div>
+            <h1>Food Waste Management System</h1>
+            <p>Monitor food, manage expiry dates and reduce wastage.</p>
+        </div>
+        <span class="profile">🌱 FreshTrack</span>
+    </header>
+
+    <section id="dashboard">
+        <h2>Dashboard Overview</h2>
+        <div class="stats">
+            <div class="stat-card">
+                <span>Total Food Items</span>
+                <h2 id="totalItems">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Expiring Soon</span>
+                <h2 id="expiringItems">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Expired Items</span>
+                <h2 id="expiredItems">0</h2>
+            </div>
+            <div class="stat-card">
+                <span>Food Saved</span>
+                <h2 id="savedItems">0</h2>
+            </div>
+        </div>
+    </section>
+
+    <section id="inventory" class="panel">
+        <div class="section-heading">
+            <div>
+                <h2>Food Inventory</h2>
+                <p>Manage your available food items.</p>
+            </div>
+            <button onclick="showForm()">+ Add Food</button>
+        </div>
+
+        <div id="foodForm" class="food-form hidden">
+            <h3>Add Food Item</h3>
+            <form id="addFoodForm">
+                <input type="text" id="foodName" placeholder="Food name" required>
+                <select id="foodCategory" required>
+                    <option value="">Select Category</option>
+                    <option>Vegetables</option>
+                    <option>Fruits</option>
+                    <option>Dairy</option>
+                    <option>Grains</option>
+                    <option>Other</option>
+                </select>
+                <input type="number" id="foodQuantity" placeholder="Quantity" min="1" required>
+                <input type="date" id="purchaseDate" required>
+                <input type="date" id="expiryDate" required>
+                <button type="submit">Save Food</button>
+                <button type="button" class="cancel-btn" onclick="hideForm()">Cancel</button>
+            </form>
+        </div>
+
+        <input type="search" id="searchFood" placeholder="🔍 Search food items...">
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Food Name</th>
+                        <th>Category</th>
+                        <th>Quantity</th>
+                        <th>Expiry Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="foodTable"></tbody>
+            </table>
+        </div>
+    </section>
+
+    <section id="alerts" class="panel">
+        <h2>⏰ Expiry Alerts</h2>
+        <p>Food items that need your attention.</p>
+        <div id="alertList"></div>
+    </section>
+
+    <section id="recommendations" class="panel">
+        <h2>🤖 Smart Food Recommendations</h2>
+        <p>Rule-based smart suggestions using inventory and expiry dates.</p>
+        <div id="recommendationList"></div>
+        <button onclick="generateTips()">Generate Recommendations</button>
+    </section>
+
+    <section id="analytics" class="panel">
+        <h2>📊 Food Analytics</h2>
+        <p>Visual overview of your food inventory.</p>
+        <div class="chart-container">
+            <canvas id="foodChart"></canvas>
+        </div>
+    </section>
+
+    <footer>
+        <p>FreshTrack | Food Waste Reduction and Expiry Management System</p>
+        <p>Engineering Project Prototype</p>
+    </footer>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
